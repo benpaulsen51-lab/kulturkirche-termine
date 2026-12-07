@@ -1,0 +1,182 @@
+/* Kulturkirche Beuthen e.V. – gemeinsames Stylesheet (Hauptseite + Termine) */
+:root {
+  --papier: #faf7f0;
+  --papier-2: #f1ebdd;
+  --tinte: #1d1b18;
+  --tinte-2: #4a4540;
+  --linie: #d9d0bd;
+  --akzent: #8a3b2e;        /* Backsteinrot */
+  --nacht: #1e2740;         /* Sternenhimmel */
+  --gold: #c9a54a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --breite: 68rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--papier); color: var(--tinte);
+  font-family: var(--serif); font-size: 1.125rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--akzent); text-underline-offset: 3px; }
+a:hover { color: var(--tinte); }
+h1, h2, h3 { font-weight: 400; line-height: 1.2; letter-spacing: .01em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0 0 1rem; }
+h3 { font-size: 1.35rem; margin: 0 0 .4rem; }
+p { margin: 0 0 1rem; }
+.huelle { max-width: var(--breite); margin: 0 auto; padding: 0 1.5rem; }
+.ueberschrift-klein {
+  font-family: var(--sans); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--akzent); margin: 0 0 .6rem; display: block;
+}
+.trennlinie { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.4rem; }
+.trennlinie::before, .trennlinie::after { content: ""; height: 1px; background: var(--tinte); flex: 0 0 3rem; }
+
+/* Kopfzeile */
+.kopf { border-bottom: 1px solid var(--linie); background: var(--papier); position: sticky; top: 0; z-index: 10; }
+.kopf .huelle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+.marke { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--tinte); }
+.marke img { height: 2.8rem; width: auto; }
+.marke span { font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.15; }
+.marke small { display: block; font-size: .68rem; letter-spacing: .3em; color: var(--tinte-2); }
+.navi { display: flex; gap: 1.4rem; flex-wrap: wrap; font-family: var(--sans); font-size: .92rem; }
+.navi a { color: var(--tinte); text-decoration: none; padding: .3rem 0; border-bottom: 1px solid transparent; }
+.navi a:hover, .navi a[aria-current="page"] { border-color: var(--akzent); color: var(--akzent); }
+.menue-knopf { display: none; background: none; border: 1px solid var(--tinte); font: inherit; font-family: var(--sans); font-size: .9rem; padding: .35rem .8rem; border-radius: 2px; cursor: pointer; color: var(--tinte); }
+@media (max-width: 760px) {
+  .menue-knopf { display: block; }
+  .navi { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--papier); flex-direction: column; gap: 0; padding: .5rem 1.5rem 1rem; border-bottom: 1px solid var(--linie); }
+  .navi.offen { display: flex; }
+  .navi a { padding: .7rem 0; border-bottom: 1px solid var(--linie); }
+  .marke span { font-size: .9rem; }
+}
+
+/* Abschnitte */
+.abschnitt { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.abschnitt.getoent { background: var(--papier-2); }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+@media (max-width: 820px) { .zweispaltig { grid-template-columns: 1fr; } }
+.einleitung { font-size: 1.3rem; color: var(--tinte-2); }
+
+/* Startbereich */
+.buehne { text-align: center; padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--linie); }
+.buehne img { width: min(36rem, 90%); margin: 0 auto 2rem; }
+.buehne p { max-width: 40rem; margin: 0 auto 2rem; font-size: 1.25rem; color: var(--tinte-2); }
+.knopf {
+  display: inline-block; font-family: var(--sans); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; padding: .85rem 1.6rem; border: 1px solid var(--tinte); color: var(--tinte); background: transparent;
+  transition: background .15s, color .15s; cursor: pointer;
+}
+.knopf:hover { background: var(--tinte); color: var(--papier); }
+.knopf.voll { background: var(--tinte); color: var(--papier); }
+.knopf.voll:hover { background: var(--akzent); border-color: var(--akzent); }
+.knopf-reihe { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+
+/* Zeitleiste */
+.zeitleiste { list-style: none; margin: 1.5rem 0 0; padding: 0; border-left: 1px solid var(--tinte); }
+.zeitleiste li { position: relative; padding: 0 0 1.6rem 1.6rem; }
+.zeitleiste li::before { content: ""; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; background: var(--papier); border: 1px solid var(--tinte); transform: rotate(45deg); }
+.abschnitt.getoent .zeitleiste li::before { background: var(--papier-2); }
+.zeitleiste .jahr { font-family: var(--sans); font-weight: 600; font-size: .85rem; letter-spacing: .1em; color: var(--akzent); display: block; }
+
+/* Sternenhimmel-Band */
+.sternenhimmel {
+  background: var(--nacht); color: #ece6d6; position: relative; overflow: hidden;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, var(--gold) 50%, transparent 51%),
+    radial-gradient(1px 1px at 25% 70%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 40% 35%, var(--gold) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 80%, #fff8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 70% 15%, var(--gold) 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 55%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 85%, var(--gold) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 90%, #fff8 50%, transparent 51%);
+  background-size: 340px 260px;
+}
+.sternenhimmel h2 { color: #fff; }
+.sternenhimmel .ueberschrift-klein { color: var(--gold); }
+.sternenhimmel p { color: #d9d2c0; }
+.sternenhimmel .zitat { font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-style: italic; max-width: 46rem; margin: 0 auto; text-align: center; color: #fff; }
+
+/* Karten / Veranstaltungen */
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.5rem; }
+.karte { background: #fff; border: 1px solid var(--linie); display: flex; flex-direction: column; }
+.karte .bild { aspect-ratio: 16 / 9; background: var(--papier-2) url("kirche.png") center / auto 70% no-repeat; overflow: hidden; }
+.karte .bild img { width: 100%; height: 100%; object-fit: cover; }
+.karte .inhalt { padding: 1.2rem 1.3rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+.karte .datum { font-family: var(--sans); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--akzent); margin-bottom: .4rem; }
+.karte .ort { font-family: var(--sans); font-size: .88rem; color: var(--tinte-2); margin-bottom: .6rem; }
+.karte p { font-size: 1rem; }
+.karte .fuss { margin-top: auto; }
+.etikett { display: inline-block; font-family: var(--sans); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--linie); padding: .15rem .5rem; margin-right: .3rem; color: var(--tinte-2); background: var(--papier); }
+.karte.vergangen { opacity: .92; }
+.karte.vergangen .bild { filter: grayscale(.7); }
+
+.termin-liste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linie); }
+.termin-liste li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--linie); }
+.kalenderblatt { text-align: center; border: 1px solid var(--tinte); background: #fff; line-height: 1.1; padding: .45rem 0; }
+.kalenderblatt b { display: block; font-size: 1.9rem; font-weight: 400; }
+.kalenderblatt small { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.termin-liste h3 { margin: 0; }
+.termin-liste .meta { font-family: var(--sans); font-size: .88rem; color: var(--tinte-2); }
+@media (max-width: 560px) { .termin-liste li { grid-template-columns: 4.5rem 1fr; } .termin-liste li > a { grid-column: 2; justify-self: start; } }
+
+.hinweis { font-family: var(--sans); font-size: .95rem; color: var(--tinte-2); padding: 1.2rem; border: 1px dashed var(--linie); background: #fff; }
+.entwurf { font-family: var(--sans); font-size: .85rem; background: #fff4d6; border: 1px solid #e5cf8f; color: #6b5310; padding: .7rem 1rem; margin: 0 0 1.5rem; }
+.platzhalter { background: #fff4d6; outline: 1px dashed #d4b45a; padding: 0 .2rem; }
+
+/* Reiter (Termine-Seite) */
+.reiter { display: flex; gap: .5rem; border-bottom: 1px solid var(--tinte); margin-bottom: 2rem; flex-wrap: wrap; }
+.reiter button { font: inherit; font-family: var(--sans); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; background: none; border: 1px solid transparent; border-bottom: none; padding: .75rem 1.2rem; cursor: pointer; color: var(--tinte-2); margin-bottom: -1px; }
+.reiter button[aria-selected="true"] { border-color: var(--tinte); background: var(--papier); color: var(--tinte); }
+.filter { display: flex; gap: .8rem; flex-wrap: wrap; margin: -1rem 0 1.8rem; font-family: var(--sans); font-size: .9rem; align-items: center; }
+.filter select, .filter input { font: inherit; padding: .45rem .6rem; border: 1px solid var(--linie); background: #fff; color: var(--tinte); }
+
+/* Detailansicht */
+dialog.detail { border: 1px solid var(--tinte); padding: 0; max-width: 44rem; width: calc(100% - 2rem); background: var(--papier); color: var(--tinte); }
+dialog.detail::backdrop { background: rgba(20, 20, 30, .55); }
+dialog.detail .kopfbild img { width: 100%; max-height: 22rem; object-fit: cover; }
+dialog.detail .text { padding: 1.6rem 1.8rem 1.8rem; }
+dialog.detail .schliessen { position: sticky; top: 0; float: right; margin: .6rem; background: var(--papier); border: 1px solid var(--tinte); font: inherit; font-family: var(--sans); padding: .3rem .7rem; cursor: pointer; }
+
+/* Fuß */
+.fuss-bereich { background: var(--tinte); color: #cfc8b8; padding: 3.5rem 0 2rem; font-family: var(--sans); font-size: .92rem; }
+.fuss-bereich a { color: #fff; }
+.fuss-bereich .huelle { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.fuss-bereich img { width: 12rem; margin-bottom: 1rem; }
+.fuss-bereich h4 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; color: #fff; margin: 0 0 .6rem; }
+.fuss-bereich ul { list-style: none; padding: 0; margin: 0; line-height: 2; }
+.fuss-unten { border-top: 1px solid #3a3631; margin-top: 2.5rem; padding-top: 1.2rem; grid-column: 1 / -1; font-size: .82rem; color: #8f887a; }
+@media (max-width: 760px) { .fuss-bereich .huelle { grid-template-columns: 1fr; } }
+
+.rechtstext { max-width: 46rem; }
+.rechtstext h2 { font-size: 1.5rem; margin-top: 2rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* Kurze Navigation ohne Menü-Knopf (Termine-Seite, Rechtstexte) */
+@media (max-width: 760px) {
+  .navi.immer { display: flex; position: static; flex-direction: row; gap: 1rem; padding: 0; border: 0; background: none; }
+  .navi.immer a { padding: .3rem 0; border-bottom: 1px solid transparent; font-size: .85rem; }
+}
+@media (max-width: 480px) { .kopf:has(.navi.immer) .marke span { display: none; } .navi.immer { flex-wrap: nowrap; } }
+
+/* Fotos */
+.fotoband { margin: 0; height: clamp(16rem, 55vh, 34rem); overflow: hidden; background: var(--papier-2); }
+.fotoband img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.fotoband.niedrig { height: clamp(10rem, 30vh, 18rem); }
+.fotoband.niedrig img { object-position: center 35%; }
+.foto-hoch { margin: 0 auto 2rem; max-width: 24rem; }
+.foto-hoch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border: 1px solid var(--linie); }
+.foto-hoch figcaption, .fotoband figcaption { font-family: var(--sans); font-size: .85rem; color: var(--tinte-2); margin-top: .5rem; }
+.galerie { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.7fr; gap: 1rem; }
+.galerie button { padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; height: clamp(12rem, 28vw, 22rem); }
+.galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.galerie button:hover img, .galerie button:focus-visible img { transform: scale(1.03); }
+.galerie button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+@media (max-width: 800px) { .galerie { grid-template-columns: 1fr 1fr; } .galerie button:first-child, .galerie button:last-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .galerie img { transition: none; } }
+dialog.leuchtkasten { border: 0; padding: 0; background: none; max-width: 94vw; max-height: 94vh; }
+dialog.leuchtkasten::backdrop { background: rgba(15, 15, 20, .85); }
+dialog.leuchtkasten img { max-width: 94vw; max-height: 90vh; width: auto; height: auto; }
+dialog.leuchtkasten .schliessen { position: absolute; top: .5rem; right: .5rem; background: var(--papier); border: 1px solid var(--tinte); font-family: var(--sans); padding: .3rem .7rem; cursor: pointer; }

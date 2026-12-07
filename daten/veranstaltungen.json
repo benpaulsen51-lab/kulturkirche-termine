@@ -1,0 +1,73 @@
+[
+  {
+    "titel": "Adventskonzert unter dem Sternenhimmel",
+    "datum": "2026-12-13",
+    "uhrzeit": "16:00",
+    "ort": "Dorfkirche Großbeuthen",
+    "kategorie": "Konzert",
+    "eintritt": "frei, Spende erbeten",
+    "kurztext": "BEISPIEL – Adventliche Musik für Chor und Orgel bei Kerzenschein.",
+    "beschreibung": "**Dies ist ein Beispieltermin.** Er zeigt, wie eine Veranstaltung aussieht, und kann in der Terminverwaltung gelöscht werden.\n\nIm Anschluss gibt es Glühwein und Gebäck vor der Kirche.",
+    "bild": "",
+    "link": "",
+    "link_text": "",
+    "veroeffentlicht": true
+  },
+  {
+    "titel": "Lesung: Geschichten aus dem Dorf",
+    "datum": "2027-02-20",
+    "uhrzeit": "19:00",
+    "ort": "Dorfkirche Großbeuthen",
+    "kategorie": "Lesung",
+    "eintritt": "8 €",
+    "kurztext": "BEISPIEL – Erinnerungen und Anekdoten aus Groß- und Kleinbeuthen.",
+    "beschreibung": "**Beispieltermin.** Bitte warm anziehen, die Kirche ist nicht beheizt.",
+    "bild": "",
+    "link": "",
+    "link_text": "",
+    "veroeffentlicht": true
+  },
+  {
+    "titel": "Sommerfest an der Kirche",
+    "datum": "2027-06-26",
+    "enddatum": "2027-06-27",
+    "uhrzeit": "14:00",
+    "ort": "Kirchwiese Großbeuthen",
+    "kategorie": "Fest",
+    "eintritt": "frei",
+    "kurztext": "BEISPIEL – Zwei Tage Musik, Kuchen und Führungen durch die Kirche.",
+    "beschreibung": "**Beispieltermin.**\n\n- Kirchenführungen jeweils zur vollen Stunde\n- Kaffee und Kuchen\n- Kinderprogramm",
+    "bild": "",
+    "link": "",
+    "link_text": "",
+    "veroeffentlicht": true
+  },
+  {
+    "titel": "Tag des offenen Denkmals",
+    "datum": "2026-09-13",
+    "uhrzeit": "11:00",
+    "ort": "Dorfkirche Großbeuthen",
+    "kategorie": "Führung",
+    "eintritt": "frei",
+    "kurztext": "BEISPIEL – Führungen zur Geschichte der Fachwerkkirche und ihres Turms von 1847.",
+    "beschreibung": "**Vergangener Beispieltermin.** So erscheinen Veranstaltungen im Rückblick, sobald ihr Datum vorbei ist.",
+    "bild": "",
+    "link": "",
+    "link_text": "",
+    "veroeffentlicht": true
+  },
+  {
+    "titel": "Sommerkonzert: Barockmusik",
+    "datum": "2026-07-04",
+    "uhrzeit": "18:00",
+    "ort": "Dorfkirche Großbeuthen",
+    "kategorie": "Konzert",
+    "eintritt": "12 €",
+    "kurztext": "BEISPIEL – Kammermusik des 18. Jahrhunderts, passend zur Bauzeit der Kirche.",
+    "beschreibung": "**Vergangener Beispieltermin.**",
+    "bild": "",
+    "link": "",
+    "link_text": "",
+    "veroeffentlicht": true
+  }
+]

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termine – Kulturkirche Beuthen e.V.</title>
+  <meta name="description" content="Aktuelle und vergangene Veranstaltungen der Kulturkirche Beuthen e.V. in der Dorfkirche Großbeuthen.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="huelle">
+    <a class="marke link-haupt" href="#">
+      <img src="assets/kirche.png" alt="">
+      <span>Kulturkirche<small>Beuthen e.V.</small></span>
+    </a>
+    <nav class="navi immer" style="display:flex" aria-label="Navigation">
+      <a href="./" aria-current="page">Termine</a>
+      <a class="link-haupt" href="#">Zur Hauptseite</a>
+    </nav>
+  </div>
+</header>
+
+<figure class="fotoband niedrig">
+  <img src="assets/fotos/kirche-baeume.jpg" srcset="assets/fotos/kirche-baeume-klein.jpg 800w, assets/fotos/kirche-baeume.jpg 1432w" sizes="100vw" alt="Die Dorfkirche Großbeuthen zwischen alten Bäumen">
+</figure>
+
+<main class="abschnitt">
+  <div class="huelle">
+    <span class="ueberschrift-klein">Programm</span>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);margin:0 0 1.5rem">Veranstaltungen in der Kulturkirche</h1>
+
+    <div class="reiter" role="tablist">
+      <button type="button" role="tab" id="reiter-aktuell" aria-selected="true" aria-controls="feld-aktuell">Aktuell <span id="anzahl-aktuell"></span></button>
+      <button type="button" role="tab" id="reiter-vergangen" aria-selected="false" aria-controls="feld-vergangen">Rückblick <span id="anzahl-vergangen"></span></button>
+    </div>
+
+    <section id="feld-aktuell" role="tabpanel" aria-labelledby="reiter-aktuell">
+      <div class="raster" id="liste-aktuell"><p class="hinweis">Termine werden geladen …</p></div>
+    </section>
+
+    <section id="feld-vergangen" role="tabpanel" aria-labelledby="reiter-vergangen" hidden>
+      <div class="filter">
+        <label for="jahr-filter">Jahr:</label>
+        <select id="jahr-filter"><option value="">Alle Jahre</option></select>
+        <label class="sr" for="suche">Suche</label>
+        <input id="suche" type="search" placeholder="Suchen …">
+      </div>
+      <div class="raster" id="liste-vergangen"></div>
+    </section>
+  </div>
+</main>
+
+<dialog class="detail" id="detail"></dialog>
+
+<footer class="fuss-bereich">
+  <div class="huelle">
+    <div>
+      <img src="assets/logo-hell.png" alt="Kulturkirche Beuthen e.V.">
+      <p>Kultur und Begegnung in der Dorfkirche Großbeuthen.</p>
+    </div>
+    <div>
+      <h4>Kulturkirche</h4>
+      <ul>
+        <li><a class="link-haupt" data-anker="#kirche" href="#">Die Kirche</a></li>
+        <li><a class="link-haupt" data-anker="#verein" href="#">Der Verein</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a class="link-haupt" data-seite="impressum.html" href="#">Impressum</a></li>
+        <li><a class="link-haupt" data-seite="datenschutz.html" href="#">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="fuss-unten">© <span id="jahr"></span> Kulturkirche Beuthen e.V. · <a href="https://app.pagescms.org" rel="nofollow">Termine bearbeiten (nur für Mitglieder)</a></div>
+  </div>
+</footer>
+
+<script src="assets/einstellungen.js"></script>
+<script src="assets/termine.js"></script>
+<script>
+  document.getElementById("jahr").textContent = new Date().getFullYear();
+  const haupt = (window.HAUPTSEITE || "").replace(/\/$/, "") + "/";
+  document.querySelectorAll(".link-haupt").forEach((a) => (a.href = haupt + (a.dataset.seite || "") + (a.dataset.anker || "")));
+
+  // Reiter
+  const reiter = { aktuell: document.getElementById("reiter-aktuell"), vergangen: document.getElementById("reiter-vergangen") };
+  function zeige(name) {
+    for (const [n, knopf] of Object.entries(reiter)) {
+      knopf.setAttribute("aria-selected", n === name);
+      document.getElementById("feld-" + n).hidden = n !== name;
+    }
+  }
+  reiter.aktuell.onclick = () => zeige("aktuell");
+  reiter.vergangen.onclick = () => zeige("vergangen");
+
+  // Daten laden
+  let alle = [];
+  const dialog = document.getElementById("detail");
+  function oeffne(id) {
+    const e = alle.find((x) => String(x._id) === String(id));
+    if (!e) return;
+    dialog.innerHTML = Termine.detail(e, ".");
+    dialog.showModal();
+    history.replaceState(null, "", "#t" + id);
+  }
+  dialog.addEventListener("click", (ev) => { if (ev.target === dialog || ev.target.closest("[data-schliessen]")) dialog.close(); });
+  dialog.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest("[data-detail]");
+    if (a) { ev.preventDefault(); oeffne(a.dataset.detail); }
+  });
+
+  function zeichneVergangen(liste) {
+    const jahr = document.getElementById("jahr-filter").value;
+    const q = document.getElementById("suche").value.trim().toLowerCase();
+    const treffer = liste.filter((e) =>
+      (!jahr || String(e._start.getFullYear()) === jahr) &&
+      (!q || [e.titel, e.kurztext, e.beschreibung, e.ort, e.kategorie].join(" ").toLowerCase().includes(q)));
+    document.getElementById("liste-vergangen").innerHTML = treffer.length
+      ? treffer.map((e) => Termine.karte(e, ".")).join("")
+      : '<p class="hinweis">Keine passenden Veranstaltungen gefunden.</p>';
+  }
+
+  Termine.laden("daten/veranstaltungen.json").then(({ aktuell, vergangen }) => {
+    alle = aktuell.concat(vergangen);
+    document.getElementById("anzahl-aktuell").textContent = "(" + aktuell.length + ")";
+    document.getElementById("anzahl-vergangen").textContent = "(" + vergangen.length + ")";
+    document.getElementById("liste-aktuell").innerHTML = aktuell.length
+      ? aktuell.map((e) => Termine.karte(e, ".")).join("")
+      : '<p class="hinweis">Zurzeit sind keine Veranstaltungen angekündigt. Im Rückblick finden Sie, was bisher geschah.</p>';
+    const jahre = [...new Set(vergangen.map((e) => e._start.getFullYear()))];
+    document.getElementById("jahr-filter").insertAdjacentHTML("beforeend", jahre.map((j) => `<option>${j}</option>`).join(""));
+    document.getElementById("jahr-filter").onchange = () => zeichneVergangen(vergangen);
+    document.getElementById("suche").oninput = () => zeichneVergangen(vergangen);
+    zeichneVergangen(vergangen);
+    const m = location.hash.match(/^#t(\d+)$/);
+    if (m) { const e = alle.find((x) => String(x._id) === m[1]); if (e) { zeige(e._vergangen ? "vergangen" : "aktuell"); oeffne(m[1]); } }
+  }).catch(() => {
+    document.getElementById("liste-aktuell").innerHTML = '<p class="hinweis">Die Termine konnten gerade nicht geladen werden. Bitte später erneut versuchen.</p>';
+  });
+</script>
+</body>
+</html>

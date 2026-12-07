@@ -1,0 +1,64 @@
+# Konfiguration für Pages CMS (https://app.pagescms.org)
+# Legt fest, was Vereinsmitglieder in der Terminverwaltung bearbeiten können.
+# Nur die Termine und Bilder sind bearbeitbar, nicht das Aussehen der Seite.
+
+media:
+  input: bilder
+  output: bilder
+  categories: [image]
+  rename: safe
+
+content:
+  - name: veranstaltungen
+    label: Veranstaltungen
+    icon: Calendar03
+    type: file
+    path: daten/veranstaltungen.json
+    list: true
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+        description: Ist das Datum vorbei, erscheint der Termin automatisch im Rückblick.
+      - name: enddatum
+        label: Enddatum (nur bei mehrtägigen Veranstaltungen)
+        type: date
+      - name: uhrzeit
+        label: Uhrzeit (z. B. 19:30)
+        type: string
+      - name: ort
+        label: Ort
+        type: string
+        default: Dorfkirche Großbeuthen
+      - name: kategorie
+        label: Art der Veranstaltung
+        type: select
+        options:
+          values: [Konzert, Lesung, Ausstellung, Führung, Gottesdienst, Fest, Vortrag, Sonstiges]
+      - name: eintritt
+        label: Eintritt (z. B. "10 €" oder "frei, Spende erbeten")
+        type: string
+      - name: kurztext
+        label: Kurzbeschreibung (1–2 Sätze für die Übersicht)
+        type: text
+      - name: beschreibung
+        label: Ausführliche Beschreibung
+        type: rich-text
+      - name: bild
+        label: Bild
+        type: image
+      - name: link
+        label: Weiterführender Link (z. B. Ticketverkauf)
+        type: string
+      - name: link_text
+        label: Beschriftung des Links
+        type: string
+      - name: veroeffentlicht
+        label: Auf der Webseite anzeigen
+        type: boolean
+        default: true
