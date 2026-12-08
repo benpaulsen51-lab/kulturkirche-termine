@@ -56,6 +56,9 @@ content:
         label: Weitere Fotos (z. B. für den Rückblick)
         type: image
         list: true
+      - name: video
+        label: Video (MP4, möglichst unter 20 MB)
+        type: file
       - name: link
         label: Weiterführender Link (z. B. Ticketverkauf)
         type: string
