@@ -52,6 +52,10 @@ content:
       - name: bild
         label: Bild
         type: image
+      - name: galerie
+        label: Weitere Fotos (z. B. für den Rückblick)
+        type: image
+        list: true
       - name: link
         label: Weiterführender Link (z. B. Ticketverkauf)
         type: string

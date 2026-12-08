@@ -180,3 +180,7 @@ dialog.leuchtkasten { border: 0; padding: 0; background: none; max-width: 94vw; 
 dialog.leuchtkasten::backdrop { background: rgba(15, 15, 20, .85); }
 dialog.leuchtkasten img { max-width: 94vw; max-height: 90vh; width: auto; height: auto; }
 dialog.leuchtkasten .schliessen { position: absolute; top: .5rem; right: .5rem; background: var(--papier); border: 1px solid var(--tinte); font-family: var(--sans); padding: .3rem .7rem; cursor: pointer; }
+
+.detail-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; margin: 1.2rem 0; }
+.detail-galerie a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--linie); }
+.detail-galerie img { width: 100%; height: 100%; object-fit: cover; }

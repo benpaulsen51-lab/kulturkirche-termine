@@ -106,9 +106,10 @@
         <h2>${esc(e.titel)}</h2>
         <p><strong>${esc(datumText(e, true))}</strong>${e.ort ? "<br>" + esc(e.ort) : ""}${e.eintritt ? "<br>Eintritt: " + esc(e.eintritt) : ""}</p>
         ${markdown(e.beschreibung || e.kurztext || "")}
+        ${Array.isArray(e.galerie) && e.galerie.length ? `<div class="detail-galerie">${e.galerie.filter(Boolean).map((g) => { const u = bildUrl({ bild: g }, basis); return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`; }).join("")}</div>` : ""}
         ${e.link ? `<p><a class="knopf voll" href="${esc(sichereUrl(e.link))}" target="_blank" rel="noopener">${esc(e.link_text || "Weitere Informationen")}</a></p>` : ""}
       </div>`;
   }
 
-  window.Termine = { laden, karte, listenEintrag, detail, datumText, esc };
+  window.Termine = { laden, karte, listenEintrag, detail, datumText, esc, markdown };
 })();
