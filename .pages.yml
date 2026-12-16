@@ -53,7 +53,7 @@ content:
         label: Bild
         type: image
       - name: galerie
-        label: Weitere Fotos (z. B. für den Rückblick)
+        label: "Fotos der Veranstaltung (erscheinen automatisch in der Galerie der Hauptseite)"
         type: image
         list: true
       - name: video
