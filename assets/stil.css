@@ -189,3 +189,14 @@ dialog.leuchtkasten .schliessen { position: absolute; top: .5rem; right: .5rem; 
 
 dialog.leuchtkasten .schliessen.x { width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.3rem; line-height: 1; display: flex; align-items: center; justify-content: center; background: rgba(250,247,240,.92); box-shadow: 0 2px 10px rgba(0,0,0,.3); }
 dialog.leuchtkasten .schliessen.x:hover { background: #fff; }
+
+dialog.bildbetrachter { overflow: visible; }
+dialog.bildbetrachter img { display: block; user-select: none; -webkit-user-select: none; }
+.bb-pfeil { position: fixed; top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: rgba(250,247,240,.92); color: #1d1b18; font-size: 2rem; line-height: 1; padding: 0 0 .2rem; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; }
+.bb-pfeil:hover { background: #fff; }
+.bb-pfeil[hidden], .bb-zaehler[hidden] { display: none; }
+.bb-zurueck { left: 1rem; }
+.bb-weiter { right: 1rem; }
+.bb-zaehler { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-family: var(--sans); font-size: .9rem; background: rgba(0,0,0,.45); padding: .2rem .7rem; border-radius: 1rem; }
+dialog.bildbetrachter .schliessen.x { position: fixed; top: 1rem; right: 1rem; }
+@media (max-width: 600px) { .bb-pfeil { width: 2.6rem; height: 2.6rem; font-size: 1.7rem; } .bb-zurueck { left: .4rem; } .bb-weiter { right: .4rem; } }
